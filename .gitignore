@@ -1,0 +1,7 @@
+/target
+/.private-words
+.private-words
+mise.local.toml
+/.worktrees/
+/.superpowers/
+node_modules/

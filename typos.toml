@@ -1,0 +1,10 @@
+[files]
+extend-exclude = ["Cargo.lock"]
+
+[default.extend-words]
+# Arma world name: Sahrani (`sara_dbe1`).
+dbe = "dbe"
+# "PNGs" (plural of PNG), read by typos as "PN" + "Gs".
+PN = "PN"
+# P3D level of detail.
+LOD = "LOD"
