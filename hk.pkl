@@ -1,21 +1,28 @@
 amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
-    ["typos"] = Builtins.typos
-    ["gitleaks"] {
-        check = "gitleaks git --pre-commit --staged --redact --no-banner ."
-    }
-    ["private"] {
-        check = "scripts/check-private.sh"
-    }
-}
-
 hooks {
     ["pre-commit"] {
-        steps = linters
+        steps {
+            ["typos"] = Builtins.typos
+            ["gitleaks"] {
+                check = "gitleaks git --pre-commit --staged --redact --no-banner ."
+            }
+            // Only the staged changes: what the commit will carry.
+            ["private"] {
+                check = "scripts/check-private.sh --staged"
+            }
+        }
     }
     ["check"] {
-        steps = linters
+        steps {
+            ["typos"] = Builtins.typos
+            ["gitleaks"] {
+                check = "gitleaks git --redact --no-banner ."
+            }
+            ["private"] {
+                check = "scripts/check-private.sh"
+            }
+        }
     }
 }

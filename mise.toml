@@ -22,8 +22,8 @@ description = "Check spelling"
 run = "typos"
 
 [tasks."check:gitleaks"]
-description = "Scan the git history for secrets"
-run = "gitleaks git --redact --no-banner ."
+description = "Scan the git history and the files for secrets"
+run = ["gitleaks git --redact --no-banner .", "gitleaks dir --redact --no-banner ."]
 
 [tasks."check:private"]
 description = "Fail on private names (listed in the git-ignored .private-words) in files or commit messages"
