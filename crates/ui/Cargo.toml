@@ -1,0 +1,20 @@
+[package]
+name = "tss_ui"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Leptos components in a terminal look, for a server-rendered site and for one in the browser"
+publish = false
+
+[dependencies]
+# No features: the site chooses ssr, hydrate or csr. Pinned, because a site must use the same one.
+leptos = "=0.8.23"
+# Leptos brings it too, but without the position of an element on the screen.
+web-sys = { version = "0.3", features = ["DomRect", "Element", "HtmlDetailsElement", "HtmlDivElement", "HtmlElement", "HtmlInputElement"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+leptos = { version = "=0.8.23", features = ["ssr"] }
+tss_ui_assets = { path = "../assets" }
+
+[lints]
+workspace = true

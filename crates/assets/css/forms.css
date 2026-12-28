@@ -1,0 +1,253 @@
+/* Forms: one field per row, working without JavaScript. */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+/* The buttons that end a form, side by side ("Save", "Publish"). */
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.form-inline {
+  margin: var(--space-3) 0;
+}
+
+/* A titled group of a long form page: a gap above each group after the first. */
+.form-section + .form-section {
+  margin-top: calc(var(--space-3) * 2);
+}
+
+/* A `ChoiceGroup`: no frame, one choice per line. */
+.form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* One width rule for every field: the column's width, up to 24rem, on one height. A text
+   for many lines may be wider, by the site's own rule. */
+input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+textarea,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--space-1) var(--space-2);
+  border: var(--rule);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-family: var(--font-data);
+  line-height: 1.5;
+}
+
+/* The date picker and the number spinner drawn dark, like every scheme. */
+input[type="datetime-local"],
+input[type="number"] {
+  color-scheme: dark;
+}
+
+/* The buttons: three looks in two sizes, all with square corners.
+   - `button`, `.button`: outlined in the accent colour, an ordinary action (Save).
+   - `.fill`: filled, the one action that ends a form for good (Close, Delete).
+   - `.quiet`: outlined in the border colour, in the text colour; a side action (Log out).
+   - `.compact`: one text line tall, for actions in a header or a line of text.
+   - `.row-action`: `[ Take ]`, no box; the action repeated on every row of a list.
+   - `.pressed`: green, for a button that stays on until the next click (Follow).
+   Disabled ones are dimmed. Use `Button` and `LinkButton` (or these classes)
+   instead of a page's own button look. */
+button,
+.button {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-family: var(--font-data);
+  cursor: pointer;
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+:is(button, .button).compact {
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+:is(button, .button).quiet {
+  border-color: var(--border-color);
+  color: var(--fg);
+}
+
+:is(button, .button):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* The row action: the accent text in brackets, like the `[ ]` of a checkbox. The brackets
+   are drawn, not read out. */
+.row-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-data);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.row-action::before {
+  content: "[\00a0" / "";
+}
+
+.row-action::after {
+  content: "\00a0]" / "";
+}
+
+/* Dropdowns and menus draw their arrow themselves, in the text colour: the native control
+   adds its own height and colours. */
+select {
+  appearance: none;
+}
+
+select,
+.menu > summary {
+  padding-right: calc(var(--space-2) + 1rem);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.9rem) 55%,
+    calc(100% - 0.6rem) 55%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+
+/* Checkboxes and radio buttons drawn as terminal text; the input stays focusable. */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  margin: 0;
+  flex: none;
+  width: 3ch;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+input[type="checkbox"]::before {
+  content: "[ ]";
+}
+
+input[type="radio"]::before {
+  content: "( )";
+}
+
+input[type="checkbox"]:checked::before {
+  content: "[x]";
+}
+
+input[type="radio"]:checked::before {
+  content: "(•)";
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  color: var(--accent);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Every enabled button, and every link drawn as one, tints on hover; filled and disabled
+   ones keep their look. :is keeps the specificity of its arguments, so the tint also beats
+   the row action's own transparent background. Only under a mouse pointer: a touchscreen
+   keeps the last tapped button "hovered", which looked pressed. */
+@media (hover: hover) {
+  :is(
+      button:not(:disabled, [aria-disabled="true"], .fill, .pressed),
+      .button:not([aria-disabled="true"]),
+      a.row-action:not([aria-disabled="true"])
+    ):hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+}
+
+/* A checkbox or radio button with its text beside it; a long text wraps beside the box. */
+.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+/* The filled button: the one action that ends a form for good. */
+button.fill {
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--on-fill);
+}
+
+/* A button that stays on: green, the colour of a live state. After the other looks, so that it
+   wins over each of them. */
+:is(button, .button).pressed {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  :is(button, .button).pressed:not(:disabled, [aria-disabled="true"]):hover {
+    background: color-mix(in srgb, var(--ok) 24%, transparent);
+  }
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.form-error {
+  color: var(--err);
+  font-weight: 700;
+}
+
+/* The "! " cue starts the error's first line. A warning that holds paragraphs
+   gets it on its first paragraph, not on a line of its own. */
+.form-error:not(:has(> p))::before,
+.form-error > p:first-child::before {
+  content: "! ";
+}
+
+.form-notice {
+  color: var(--fg);
+  font-weight: 700;
+}

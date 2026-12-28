@@ -1,0 +1,77 @@
+/* The menu (Menu): a closed box like the one of a dropdown, and a list of links and actions
+   that lies over the page. */
+.menu {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.menu > summary {
+  overflow: hidden;
+  padding-block: var(--space-1);
+  padding-left: var(--space-2);
+  border: var(--rule);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-data);
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Never taller than the screen has room for: the list scrolls, and the page behind it stays.
+   In the browser Menu sets the height to the free space, and the side it opens to; without
+   WebAssembly half the screen is the limit. */
+.menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(28rem, calc(100vw - 2 * var(--space-2)));
+  max-height: calc(50vh - var(--covered-top) - var(--covered-bottom));
+  max-height: calc(50dvh - var(--covered-top) - var(--covered-bottom));
+  /* Read by Menu, in pixels. */
+  scroll-margin-block: var(--covered-top) var(--covered-bottom);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--rule);
+  background: var(--panel-bg);
+}
+
+.menu-list :is(a, button) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  color: var(--fg);
+  font-family: var(--font-data);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-decoration: none;
+}
+
+.menu-list a[aria-current] {
+  color: var(--accent);
+}
+
+/* Inside the box: the list cuts what lies outside of it. */
+.menu-list :is(a, button):focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .menu-list a:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+}

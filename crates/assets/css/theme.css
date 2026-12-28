@@ -1,0 +1,60 @@
+/*
+ * The layout tokens shared by every colour scheme (fonts, rules, panel borders) and the three
+ * colour schemes a, b and c, selected by the scheme-a|b|c class on <html>. Scheme a is
+ * also the fallback for a page without a class.
+ */
+:root {
+  --font-data: "Commit Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-prose: var(--font-data);
+  --rule: 1px solid var(--border-color);
+  --panel-border: 1px solid var(--border-color);
+  --panel-radius: 0;
+}
+
+:root,
+.scheme-a {
+  --bg: #181616;
+  --panel-bg: #1d1c19;
+  --border-color: #393836;
+  --fg: #d4cfbf;
+  --muted: #a29e93;
+  --accent: #d4605b;
+  --link: #e8857e;
+  --fill: #8c3330;
+  --on-fill: #e7e3d6;
+  --ok: #87a987;
+  --err: #e39a4c;
+}
+
+.scheme-b {
+  --bg: #0d1017;
+  --panel-bg: #131721;
+  --border-color: #232834;
+  --fg: #cdc8ba;
+  --muted: #8a919c;
+  --accent: #e0625c;
+  --link: #7fb4d9;
+  --fill: #8f3a3a;
+  --on-fill: #e6e1d6;
+  --ok: #70bf56;
+  --err: #e6b450;
+}
+
+.scheme-c {
+  --bg: #0c0c0d;
+  --panel-bg: #141416;
+  --border-color: #2c2c2f;
+  --fg: #e7e3d6;
+  --muted: #9a9890;
+  --accent: #cf5a55;
+  --link: #c9b48a;
+  --fill: #8c3330;
+  --on-fill: #e7e3d6;
+  --ok: #6cc48f;
+  --err: #eaa53a;
+}
+
+.panel-title::before {
+  content: "┌─ ";
+  color: var(--border-color);
+}

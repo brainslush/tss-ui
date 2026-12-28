@@ -1,0 +1,100 @@
+/* Tabs drawn as folder tabs: a line runs under the row and the selected tab breaks it. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-data);
+}
+
+.tabs a {
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-top-width: 2px;
+  border-bottom: 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tabs a:hover {
+  color: var(--fg);
+}
+
+/* The selected tab overlaps the line by 2 px, so no hairline shows at fractional scaling. */
+.tabs a[aria-current="page"] {
+  position: relative;
+  margin-bottom: -2px;
+  padding-bottom: 6px;
+  border: 1px solid var(--muted);
+  border-top-width: 2px;
+  border-bottom: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* A row directly on a panel: the panel's top border is the line, and the tab opens into it. */
+.tabs:has(+ .panel) {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.tabs:has(+ .panel) a[aria-current="page"] {
+  background: var(--panel-bg);
+}
+
+.panel .tabs a[aria-current="page"] {
+  background: var(--panel-bg);
+}
+
+.tabs + .panel {
+  border-top-left-radius: 0;
+}
+
+/* The action at the right end of a tab row (`+ New`): an outlined button, lower
+   than the tabs so the row keeps its height on every tab. */
+.tabs a.tab-action {
+  align-self: center;
+  margin-left: auto;
+  padding: 0 12px;
+}
+
+/* Phones: the tab row of a site's section (class `section-tabs`) stays on one line, with or
+   without the action: smaller text and less padding. About 32 characters fit. */
+@media (max-width: 640px) {
+  .section-tabs {
+    flex-wrap: nowrap;
+    font-size: var(--text-md);
+  }
+
+  .section-tabs a,
+  .tabs a.tab-action {
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .section-tabs {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Phones: a page's own tab row inside its panel (class `panel-tabs`) stays on one line in
+   the same way. */
+@media (max-width: 640px) {
+  .panel-tabs {
+    flex-wrap: nowrap;
+    font-size: var(--text-md);
+  }
+
+  .panel-tabs a {
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .panel-tabs {
+    font-size: var(--text-sm);
+  }
+}

@@ -1,0 +1,224 @@
+/*
+ * Title lines, state boxes and row lists. Right after the base, so that everything later
+ * can tune them.
+ */
+
+/* A title, a rule and a box at the right. Wraps whole items: when the box does not fit
+   beside the title it moves to a line of its own at the right instead of squeezing the
+   title. */
+.title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title-line .panel-title {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.title-line .state-box,
+.title-line > .button {
+  margin-left: auto;
+}
+
+/* A panel's own title line (`Panel` with `right`), set off from the panel's body. */
+.panel > .title-line {
+  margin-bottom: var(--space-2);
+}
+
+.title-rule {
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.state-box {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  border: 1px solid var(--border-color);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.state-box.open {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.state-box.started {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+/* The row list (RowList): a table on a wide screen, one stacked block per row on a narrow
+   one. Each list sets its columns on `.row-list.<name>`; the rows take them as a subgrid, so
+   every cell lines up with its heading and the columns fit the widest cell. */
+.row-list {
+  display: grid;
+  column-gap: var(--space-3);
+  font-family: var(--font-data);
+}
+
+.row-list > .row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.row-list > .row-head {
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.row-head a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row-head a:hover,
+.row-head a:focus-visible,
+.row-head [aria-sort="ascending"] a,
+.row-head [aria-sort="descending"] a {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+/* A cell that does not fit its column is cut; the name column takes what is left. */
+.row-list .cell {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-list .cell.meta {
+  color: var(--muted);
+}
+
+/* A status or end cell holds a box or a button, which must not be clipped. */
+.row-list .cell.status,
+.row-list .cell.end {
+  justify-self: end;
+  overflow: visible;
+  text-align: right;
+}
+
+.row-list .state-box {
+  font-size: var(--text-sm);
+}
+
+/* Shown only where the rows stack (760px and below), or only where they do not. */
+.narrow-only {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .narrow-only {
+    display: inline;
+  }
+
+  .wide-only {
+    display: none;
+  }
+}
+
+/* Narrow: each row stacks. Lead cells take one full line each; under them every meta cell
+   has a line of its own, and the end cell sits at their right, centred beside them. */
+@media (max-width: 760px) {
+  .row-list {
+    display: block;
+  }
+
+  .row-list > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* Dense, so the end cell takes the first free spot of the right column: the line of
+       the first meta cell. */
+    grid-auto-flow: row dense;
+    /* Lines without a cell (the end cell spans more than there are) take no height. */
+    grid-auto-rows: min-content;
+    align-items: baseline;
+    column-gap: var(--space-2);
+  }
+
+  .row-list .cell.lead {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .row-list .cell.meta {
+    grid-column: 1;
+    overflow: visible;
+    font-size: var(--text-sm);
+    white-space: normal;
+  }
+
+  .row-list .cell.meta:empty {
+    display: none;
+  }
+
+  .row-list .cell.status {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  /* It spans every line below the lead cells. */
+  .row-list .cell.end {
+    grid-column: 2;
+    grid-row: span 20;
+    align-self: center;
+  }
+
+  /* The heading row is hidden; a list that sorts offers that elsewhere. */
+  .row-list > .row-head {
+    display: none;
+  }
+}
+
+/* A list drawn like a terminal (short news with a date): a `-` in the accent colour in
+   place of the browser's bullet, in a gutter of its own, so wrapped lines line up with the
+   text, not the marker. A date in it never breaks at its hyphens. */
+.dash-list {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.dash-list li {
+  position: relative;
+  padding-left: 2ch;
+}
+
+.dash-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.dash-list .data {
+  white-space: nowrap;
+}
+
+/* A line that never wraps: cut with "…", the whole text in its `title`. */
+.cut-line {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -32,7 +32,7 @@ scan() {
 if [ "${1:-}" = "--staged" ]; then
   scan bash -c 'git diff --cached --no-color -U0 --text | grep "^+" | grep -i -F -f "$1"' _ "$words"
 else
-  scan grep -r -i -n -F -f "$words" --exclude-dir=.git --exclude-dir=target --exclude="$list" .
+  scan grep -r -i -n -F -f "$words" --exclude-dir=.git --exclude-dir=target --exclude-dir=node_modules --exclude="$list" .
   if git rev-parse --verify -q HEAD > /dev/null; then
     scan bash -c 'git log --all --format="%H %B" | grep -i -F -f "$1"' _ "$words"
   fi

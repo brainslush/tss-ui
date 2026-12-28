@@ -4,4 +4,6 @@
 mise.local.toml
 /.worktrees/
 /.superpowers/
+# Designs and plans are working notes, never committed.
+/docs/superpowers/
 node_modules/
