@@ -5,6 +5,7 @@ mod choices;
 mod fields;
 mod lists;
 mod menus;
+mod sliders;
 mod tabs;
 mod titles;
 
@@ -13,6 +14,7 @@ pub use choices::Choices;
 pub use fields::Fields;
 pub use lists::Lists;
 pub use menus::Menus;
+pub use sliders::Sliders;
 pub use tabs::Tabs;
 pub use titles::Titles;
 

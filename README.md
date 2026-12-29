@@ -35,7 +35,7 @@ view! {
 
 On a site with islands, `on_press`, `on_change`, a followed state and the fitting of a `Menu` work inside an `#[island]` only; outside of one a component is what the server sent. A `Menu` still opens there, at most half as tall as the screen.
 
-For choosing a value there is `Select`; for a list of links or actions there is `Menu`.
+For choosing a value there is `Select`; for one on a scale, such as a time, there is `Slider`; for a list of links or actions there is `Menu`.
 
 ## Licence
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.

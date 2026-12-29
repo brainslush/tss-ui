@@ -27,6 +27,7 @@ pub fn Buttons() -> impl IntoView {
                 <Button look=ButtonLook::Fill pressed=true>"Filled, follows"</Button>
             </form>
             <LiveButtons/>
+            <Symbols/>
         </Part>
         <Part id="link-button" name="LinkButton">
             <p class="form-buttons">
@@ -41,6 +42,48 @@ pub fn Buttons() -> impl IntoView {
                 </LinkButton>
             </p>
         </Part>
+    }
+}
+
+/// Buttons that are only a symbol: one that changes with its state, one that opens a part.
+#[component]
+fn Symbols() -> impl IntoView {
+    let plays = RwSignal::new(false);
+    let open = RwSignal::new(false);
+    let name = move || if plays.get() { "Pause" } else { "Play" }.to_owned();
+    let shape = move || {
+        if plays.get() {
+            "M3 2h4v12H3zM9 2h4v12H9z"
+        } else {
+            "M3 1.5L14 8L3 14.5z"
+        }
+    };
+    view! {
+        <div class="form-buttons">
+            <Button
+                look=ButtonLook::Symbol
+                label=Signal::derive(name)
+                on_press=move || plays.update(|on| *on = !*on)
+                testid="symbol-play"
+            >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d=shape></path>
+                </svg>
+            </Button>
+            <Button
+                look=ButtonLook::Symbol
+                label="Details"
+                expanded=open
+                on_press=move || open.update(|on| *on = !*on)
+                testid="symbol-open"
+            >
+                {move || if open.get() { "▾" } else { "▸" }}
+            </Button>
+            <Button look=ButtonLook::Symbol label="Remove" disabled=true>"✕"</Button>
+        </div>
+        <Show when=move || open.get()>
+            <p class="hint" data-testid="symbol-part">"These are the details."</p>
+        </Show>
     }
 }
 

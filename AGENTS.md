@@ -14,9 +14,10 @@ Status: the components, their CSS and the gallery are in. The sites do not use t
 
 ## Components
 - Titles: `TitleLine`, `SectionHeading`, `Panel`, `StateBox`
-- Buttons: `Button`, `LinkButton`, `Menu` (a list of links and actions)
+- Buttons: `Button` (also one that is only a symbol, or that opens a part of the page), `LinkButton`, `Menu` (a list of links and actions)
 - Navigation: `TabRow` with `TabLink`
 - Forms: `TextField`, `TextArea`, `Select` with `SelectOption` (choosing a value), `Checkbox`, `Radio`, `ChoiceGroup`, `FormError`, `FieldError`
+- Values on a scale: `Slider` with `SliderMark`
 - Lists: `RowList` with `RowHead`, `HeadCell`, `Row`, `Cell`
 
 **Look here before writing one in a site.** Something missing is proposed to the owner first, as a component or as a prop of an existing one; do not write a second one beside it, and do not add one for later.

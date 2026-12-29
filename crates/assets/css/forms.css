@@ -56,12 +56,13 @@ input[type="number"] {
   color-scheme: dark;
 }
 
-/* The buttons: three looks in two sizes, all with square corners.
+/* The buttons: their looks, three of them in two sizes, all with square corners.
    - `button`, `.button`: outlined in the accent colour, an ordinary action (Save).
    - `.fill`: filled, the one action that ends a form for good (Close, Delete).
    - `.quiet`: outlined in the border colour, in the text colour; a side action (Log out).
    - `.compact`: one text line tall, for actions in a header or a line of text.
    - `.row-action`: `[ Take ]`, no box; the action repeated on every row of a list.
+   - `.symbol`: only a symbol (a character or an `svg`), no box; play, close.
    - `.pressed`: green, for a button that stays on until the next click (Follow).
    Disabled ones are dimmed. Use `Button` and `LinkButton` (or these classes)
    instead of a page's own button look. */
@@ -114,6 +115,35 @@ button,
 
 .row-action::after {
   content: "\00a0]" / "";
+}
+
+/* A symbol alone. As large as a finger needs, however small the symbol is. */
+button.symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+}
+
+button.symbol svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+button.symbol:focus-visible {
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  button.symbol:not(:disabled):hover {
+    color: var(--fg);
+  }
 }
 
 /* Dropdowns and menus draw their arrow themselves, in the text colour: the native control

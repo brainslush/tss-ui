@@ -18,6 +18,7 @@ pub const CSS: &str = concat!(
     include_str!("../css/ui.css"),
     include_str!("../css/page.css"),
     include_str!("../css/forms.css"),
+    include_str!("../css/slider.css"),
     include_str!("../css/menu.css"),
     include_str!("../css/tabs.css"),
     include_str!("../css/theme.css"),

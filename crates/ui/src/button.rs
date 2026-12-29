@@ -67,6 +67,8 @@ pub enum ButtonLook {
     Quiet,
     /// `[ Take ]`, no box: the action repeated on every row of a list. It has one size.
     Row,
+    /// Only a symbol, no box: play, close. It has one size and needs a `label`.
+    Symbol,
 }
 
 /// The class of a button; `None` for the plain one, which needs none.
@@ -79,6 +81,7 @@ fn button_class(look: ButtonLook, size: ButtonSize, pressed: bool) -> Option<Str
         (ButtonLook::Quiet, ButtonSize::Regular) => &["quiet"],
         (ButtonLook::Quiet, ButtonSize::Compact) => &["compact", "quiet"],
         (ButtonLook::Row, _) => &["row-action"],
+        (ButtonLook::Symbol, _) => &["symbol"],
     };
     let classes: Vec<_> = looks
         .iter()
@@ -106,6 +109,9 @@ pub fn Button(
     /// For a button that stays on until the next click, such as "follow": whether it is on.
     #[prop(optional, into)]
     pressed: Option<Signal<bool>>,
+    /// For a button that opens a part of the page: whether that is open.
+    #[prop(optional, into)]
+    expanded: Option<Signal<bool>>,
     /// The field name sent with the button, to tell two buttons of a form apart.
     #[prop(optional)]
     name: Option<&'static str>,
@@ -126,6 +132,10 @@ pub fn Button(
     testid: Option<String>,
     children: Children,
 ) -> impl IntoView {
+    debug_assert!(
+        look != ButtonLook::Symbol || label.is_some(),
+        "a symbol says nothing to a screen reader: give the button a label"
+    );
     let is_pressed = move || pressed.map(|pressed| pressed.get());
     let class = move || button_class(look, size, is_pressed().unwrap_or_default());
     let button = view! {
@@ -137,6 +147,9 @@ pub fn Button(
             form=form
             disabled=move || disabled.get()
             aria-pressed=move || is_pressed().map(|on| if on { "true" } else { "false" })
+            aria-expanded=move || {
+                expanded.map(|open| if open.get() { "true" } else { "false" })
+            }
             aria-label=move || label.map(|label| label.get())
             data-testid=testid
             on:click=move |_| {

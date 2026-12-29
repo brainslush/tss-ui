@@ -10,6 +10,7 @@ mod heading;
 mod menu;
 mod panel;
 mod rows;
+mod slider;
 mod state;
 mod tabs;
 
@@ -22,5 +23,6 @@ pub use heading::{Heading, SectionHeading, TitleLine, heading_title};
 pub use menu::Menu;
 pub use panel::Panel;
 pub use rows::{Cell, CellPlace, HeadCell, Row, RowHead, RowList};
+pub use slider::{Slider, SliderMark};
 pub use state::{StateBox, StateTone};
 pub use tabs::{TabLink, TabRow};

@@ -1,0 +1,82 @@
+/*
+ * The slider: a thin track with a square thumb, both drawn here because each browser has its own.
+ * The marks lie over the track in a box that is half a thumb shorter on both sides, since the
+ * middle of the thumb goes only that far: so a mark and the thumb at one value meet. The thumb is
+ * wider than what is seen of it, for a finger: on some phones only the thumb can be dragged.
+ */
+.slider {
+  --thumb: 1.5rem;
+  --track: var(--border-color);
+  --handle: var(--accent);
+  position: relative;
+  display: block;
+  height: 1.75rem;
+}
+
+.slider input[type="range"] {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--track), var(--track)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--handle), var(--handle)) center / 4px 100% no-repeat;
+}
+
+.slider input[type="range"]::-moz-range-thumb {
+  width: var(--thumb);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--handle), var(--handle)) center / 4px 100% no-repeat;
+}
+
+.slider input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.slider-marks {
+  position: absolute;
+  inset: 0.5rem calc(var(--thumb) / 2);
+  pointer-events: none;
+}
+
+.slider-marks > * {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: currentColor;
+}
+
+/* The high contrast mode takes away every background, and all of the slider is one. */
+@media (forced-colors: active) {
+  .slider {
+    --track: CanvasText;
+    --handle: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .slider-marks > * {
+    background: CanvasText;
+  }
+}

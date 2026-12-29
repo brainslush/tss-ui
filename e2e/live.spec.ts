@@ -23,6 +23,20 @@ test("a button that acts itself is pressed once and sends no form", async ({ pag
   await counts(page, 2, 0);
 });
 
+test("a symbol button is large enough to tap and says what it does", async ({ page }) => {
+  const play = page.getByTestId("symbol-play");
+  const box = await play.boundingBox();
+  expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(24);
+  await expect(play).toHaveAccessibleName("Play");
+  await play.click();
+  await expect(play).toHaveAccessibleName("Pause");
+  const more = page.getByTestId("symbol-open");
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+  await more.click();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByTestId("symbol-part")).toBeVisible();
+});
+
 test("Enter in a text field sends the form and presses no button", async ({ page }) => {
   await page.locator("#live-text").press("Enter");
   await counts(page, 0, 1);

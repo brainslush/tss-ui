@@ -28,6 +28,7 @@ pub fn Gallery() -> impl IntoView {
             <sections::Tabs/>
             <sections::Fields/>
             <sections::Choices/>
+            <sections::Sliders/>
             <sections::Lists/>
         </main>
     }

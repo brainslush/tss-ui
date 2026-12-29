@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use leptos::prelude::*;
-use tss_ui::{Button, ButtonLook, ButtonSize, Menu};
+use tss_ui::{Button, ButtonLook, ButtonSize, Menu, Slider};
 use tss_ui_assets::CSS;
 
 /// Classes that are not styled here, and why.
@@ -49,6 +49,8 @@ fn new_looks() -> String {
         view! {
             <Button look=ButtonLook::Row>"Take"</Button>
             <Button size=ButtonSize::Compact pressed=true>"Follow"</Button>
+            <Button look=ButtonLook::Symbol label="Play">"▶"</Button>
+            <Slider label="Time" min=0.0 max=1.0 step=1.0 value=0.0/>
             <Menu label="Jump to">"entries"</Menu>
         }
         .into_view()

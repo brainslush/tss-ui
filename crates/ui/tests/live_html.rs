@@ -55,6 +55,31 @@ fn a_button_that_stays_on_says_so() {
 }
 
 #[test]
+fn a_symbol_button_says_what_it_does() {
+    let html = html(|| {
+        view! { <Button look=ButtonLook::Symbol size=ButtonSize::Compact label="Play" on_press=|| ()>"▶"</Button> }
+    });
+    assert_has(&html, &[r#"class="symbol""#, r#"aria-label="Play""#]);
+}
+
+#[cfg(debug_assertions)]
+#[test]
+#[should_panic(expected = "label")]
+fn a_symbol_without_a_label_is_a_bug() {
+    html(|| view! { <Button look=ButtonLook::Symbol>"▶"</Button> });
+}
+
+#[test]
+fn a_button_says_whether_its_part_is_open() {
+    let open = html(|| view! { <Button expanded=true>"More"</Button> });
+    assert_has(&open, &[r#"aria-expanded="true""#]);
+    let closed = html(|| view! { <Button expanded=RwSignal::new(false)>"More"</Button> });
+    assert_has(&closed, &[r#"aria-expanded="false""#]);
+    let none = html(|| view! { <Button>"More"</Button> });
+    assert!(!none.contains("aria-expanded"), "{none}");
+}
+
+#[test]
 fn a_disabled_button_is_disabled_from_the_start() {
     let html = html(
         || view! { <Button disabled=RwSignal::new(true) label=RwSignal::new("Play".to_owned())>"▶"</Button> },
