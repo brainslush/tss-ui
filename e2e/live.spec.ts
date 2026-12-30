@@ -37,6 +37,19 @@ test("a symbol button is large enough to tap and says what it does", async ({ pa
   await expect(page.getByTestId("symbol-part")).toBeVisible();
 });
 
+// Else holding or quickly tapping one on a phone selects the text around it, or zooms.
+test("a button selects no text and does not zoom", async ({ page }) => {
+  const styles = (what: string) =>
+    page.locator(what).first().evaluate((one) => {
+      const { userSelect, touchAction } = getComputedStyle(one);
+      return [userSelect, touchAction];
+    });
+  for (const what of ["button.symbol", "button.fill", "a.button", ".row-action"]) {
+    expect(await styles(what), what).toEqual(["none", "manipulation"]);
+  }
+  expect(await styles("p")).toEqual(["auto", "auto"]);
+});
+
 test("Enter in a text field sends the form and presses no button", async ({ page }) => {
   await page.locator("#live-text").press("Enter");
   await counts(page, 0, 1);
